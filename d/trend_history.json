@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "points": [
     {
       "date": "2026-08-01",
@@ -4569,6 +4569,46 @@
           "invalid": 0,
           "valid": 275,
           "total": 275
+        }
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "invalid": 8,
+      "valid": 3095,
+      "orders_invalid": 89,
+      "orders_valid": 3193,
+      "total": 3103,
+      "branches": {
+        "上海爱飞": {
+          "invalid": 28,
+          "valid": 234,
+          "total": 262
+        },
+        "北京飞航": {
+          "invalid": 24,
+          "valid": 509,
+          "total": 533
+        },
+        "北京中恒": {
+          "invalid": 19,
+          "valid": 724,
+          "total": 743
+        },
+        "北京易联": {
+          "invalid": 17,
+          "valid": 1012,
+          "total": 1029
+        },
+        "四川新跃": {
+          "invalid": 1,
+          "valid": 348,
+          "total": 349
+        },
+        "福建易联": {
+          "invalid": 0,
+          "valid": 362,
+          "total": 362
         }
       }
     }
