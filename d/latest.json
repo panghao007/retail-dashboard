@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "html": "d/index.html",
   "kpi": {
-    "total_orders": 3103,
-    "valid_members": 3095,
-    "invalid_members": 8,
-    "valid_rate": 97.29,
-    "invalid_rate": 2.71,
-    "orders_valid": 3193,
-    "orders_invalid": 89,
-    "prev_invalid": 65,
+    "total_orders": 4483,
+    "valid_members": 4472,
+    "invalid_members": 11,
+    "valid_rate": 97.5,
+    "invalid_rate": 2.5,
+    "orders_valid": 4607,
+    "orders_invalid": 118,
+    "prev_invalid": 88,
     "prev_valid": null,
-    "latest_date": "2026-12-04"
+    "latest_date": "2026-12-05"
   }
 }
