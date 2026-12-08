@@ -481,7 +481,7 @@ if(!FC.date){
     var m=(typeof D!=='undefined'&&D&&D.month)||''; if(!m){ b.style.display='none'; return; }
     var y=+m.slice(0,4), mo=+m.slice(5,7);
     var pm=(mo===1?y-1:y)+'-'+('0'+(mo===1?12:mo-1)).slice(-2);
-    var arch=/(rent-mobile|rent-mobile-gmv)\/\d{4}-\d{2}(\/index\.html)?$/.test(location.pathname);
+    var arch=/\/rent-mobile(-gmv)?\/\d{4}-\d{2}(\/index\.html)?(\/|$)/.test(location.pathname);
     if(arch){ b.textContent='返回本月'; b.onclick=function(){ location.href='../'; }; }
     else { b.textContent='上月'; b.onclick=function(){ location.href='./'+pm+'/'; }; }
   }catch(e){}
