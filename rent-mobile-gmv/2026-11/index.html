@@ -135,7 +135,7 @@ background:var(--blue-l);color:var(--blue);font-size:13px;font-family:inherit;ma
     <select id="fMall" aria-label="体系"><option value="">全部体系</option></select>
   </div>
   <div class="row2">
-    <div class="seg" id="chips"><button data-r="7">近7日</button><button data-r="mtd" class="on">本月</button><button data-r="all">全区间</button></div>
+    <div class="seg" id="chips"><button data-r="7">近7日</button><button data-r="mtd" class="on">本月</button><button data-r="all">全区间</button><button id="navPrev" title="切换到上月归档看板">上月</button></div>
     <input id="q" type="search" placeholder="搜索门店名称" autocomplete="off">
     <button class="vw" id="vw">表格</button>
   </div>
@@ -351,8 +351,8 @@ function render(){
   f.onchange=()=>{dFrom=clampD(f.value||FIRST);f.value=dFrom;clearChips();limit=40;render();};
   t.onchange=()=>{dTo=clampD(t.value||CUT);t.value=dTo;clearChips();limit=40;render();};
 })();
-function clearChips(){document.querySelectorAll('#chips button').forEach(x=>x.classList.remove('on'));}
-document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{
+function clearChips(){document.querySelectorAll('#chips button[data-r]').forEach(x=>x.classList.remove('on'));}
+document.querySelectorAll('#chips button[data-r]').forEach(b=>b.onclick=()=>{
   clearChips(); b.classList.add('on');
   if(b.dataset.r==='mtd'){dFrom=FIRST;dTo=DEF_TO;}
   else if(b.dataset.r==='all'){dFrom=FIRST;dTo=CUT;}
@@ -471,21 +471,19 @@ if(!FC.date){
     })
     .catch(()=>{});
 })();
-// 月度归档导航：本月页 → 「上月看板」；归档页（/rent-mobile*/YYYY-MM/）→ 「返回本月」。
-// 仅在 http(s) 环境下显示（GitHub Pages）；本地 file:// 打开不渲染，避免死链。
+// 月度归档导航：区间 Tab 行最右「上月」按钮。本月页 → 跳上月归档看板；
+// 归档页（/rent-mobile*/YYYY-MM/）→ 按钮变「返回本月」跳回。仅 http(s) 环境生效。
 (function(){
   try{
-    if(location.protocol.indexOf('http')!==0) return;
-    var m=(typeof D!=='undefined'&&D&&D.month)||''; if(!m) return;
+    var b=document.getElementById('navPrev');
+    if(!b) return;
+    if(location.protocol.indexOf('http')!==0){ b.style.display='none'; return; }
+    var m=(typeof D!=='undefined'&&D&&D.month)||''; if(!m){ b.style.display='none'; return; }
     var y=+m.slice(0,4), mo=+m.slice(5,7);
     var pm=(mo===1?y-1:y)+'-'+('0'+(mo===1?12:mo-1)).slice(-2);
-    var nm=(mo===12?y+1:y)+'-'+('0'+(mo===12?1:mo+1)).slice(-2);
     var arch=/(rent-mobile|rent-mobile-gmv)\/\d{4}-\d{2}(\/index\.html)?$/.test(location.pathname);
-    var a=document.createElement('a');
-    a.style.cssText='display:block;text-align:center;margin:6px 0 2px;font-size:12px;color:#6b7280;text-decoration:none;';
-    if(arch){ a.href='../'; a.textContent='← 返回本月（'+nm+'）看板'; }
-    else { a.href='./'+pm+'/'; a.textContent='查看上月（'+pm+'）看板 →'; }
-    document.body.insertBefore(a, document.body.firstChild);
+    if(arch){ b.textContent='返回本月'; b.onclick=function(){ location.href='../'; }; }
+    else { b.textContent='上月'; b.onclick=function(){ location.href='./'+pm+'/'; }; }
   }catch(e){}
 })();
 render();
