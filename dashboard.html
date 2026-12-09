@@ -131,6 +131,50 @@ body{
   .ai-panel{display:none;}
   .ai-panel.ai-panel-active{display:block;}
 
+
+/* ===== 浅色主题（2026-12-09）：与各看板统一 ===== */
+body{
+  background:#F7F9FB;
+  color:#1B2733;
+  padding:0 0 40px;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 18px 0;}
+.topbar{border-bottom:1px solid #E8EDF3;padding-bottom:14px;margin-bottom:20px;}
+.title{color:#1B2733;font-size:22px;letter-spacing:0;}
+.title small{color:#94A1AE;letter-spacing:1px;}
+.updated{color:#94A1AE;}
+.updated b{color:#5B6875;}
+.card{
+  background:#fff;
+  border:1px solid #E8EDF3;
+  box-shadow:0 1px 2px rgba(27,39,51,.04),0 6px 18px rgba(27,39,51,.05);
+  border-radius:12px;
+}
+.card:hover{box-shadow:0 4px 10px rgba(27,39,51,.08),0 14px 34px rgba(27,39,51,.09);}
+.card-name{color:#1B2733;}
+.period{color:#94A1AE;}
+.kpi .num{color:#1B2733;letter-spacing:-.2px;}
+.kpi .lab{color:#5B6875;}
+.chip{background:#F1F5F9;}
+.chip.up{color:#12A150;background:rgba(18,161,80,.10);}
+.chip.down{color:#D64545;background:rgba(214,69,69,.10);}
+.chip.flat{color:#5B6875;background:#F1F5F9;}
+.enter{background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);}
+.ai-block{background:#fff;border:1px solid #E8EDF3;box-shadow:0 1px 2px rgba(27,39,51,.04);}
+.ai-card{background:#FBFCFD;border:1px solid #E8EDF3;}
+.ai-card-title{color:#1B2733;}
+.ai-card-head{color:#1B2733;}
+.ai-card-sub{color:#94A1AE;}
+.ai-card-body p,.ai-card-body li{color:#3C4A57;}
+.ai-card-body .tag{background:#EAF6FA;color:#0E8FA8;}
+.ai-block-title{color:#1B2733;}
+.ai-block-sub{color:#94A1AE;}
+.ai-foot{color:#94A1AE;}
+.dl-btn{color:#0E8FA8;background:#EAF6FA;}
+.dl-title{color:#1B2733;}
+.dl-sub,.dl-tip{color:#94A1AE;}
+.dl-month{color:#3C4A57;}
+.logo{background:linear-gradient(180deg,#1AABCB 0%,#F6AA00 100%);}
 </style>
 </head>
 <body>
@@ -138,7 +182,7 @@ body{
   <div class="topbar">
     <div class="brand">
       <div class="logo"></div>
-      <div class="title">会员数据驾驶舱<small>RETAIL MEMBER COCKPIT ✅v2 · 四看板关键指标实时聚合</small></div>
+      <div class="title">会员数据驾驶舱<small>RETAIL MEMBER COCKPIT · 五看板关键指标 · 构建期注入（秒开）</small></div>
     </div>
     <div class="updated" id="updated">实时数据 · 加载中…</div>
   </div>
@@ -324,6 +368,7 @@ body{
   </section>
 </div>
 
+<script>var COCKPIT_DATA = {"generated":"2026-12-09 11:17","validity":{"date":"2026-12-08","dayTotal":733,"dayValid":710,"dayInvalid":23,"monthTotal":7374,"validRate":97.45,"invalidRate":2.55,"deltaInvalid":23,"xlsxUrl":"d/2026-12-08_会员有效性分析.xlsx"},"cashier":{"date":"2026-12-08","T":"20261208","comp":2965,"nonc":10,"prevComp":3047,"prevNonc":6,"total":3385},"return":{"date":"2026-12-08","T":"20261208","monthReturn":508,"monthSales":19374,"dayReturn":51,"daySales":1827,"prevDayReturn":73,"prevDaySales":2038},"deposit":{"date":"2026-12-08","total":394171,"nonc":15846,"branches":6,"prevTotal":393454,"prevNonc":15845},"preorder":{"as_of":"2026-12-08","orders_total":40208,"recv":71702927.37,"verified":30994801.98,"refund":39360289.62,"net_amount":1347835.77,"phones":1002,"aged_days":90,"aged_amount":138998.71,"stores":72,"sellers":194,"generated":"2026-12-09T02:58:21.698Z"}};</script>
 <script>
 "use strict";
 // ── 防陈旧页面：URL 无查询参数时自动跳转到带时间戳版本 ──
@@ -387,7 +432,8 @@ function updateHeader(){
   if(DATES.return)   parts.push("退货 "+DATES.return);
   if(DATES.deposit)  parts.push("沉淀 "+DATES.deposit);
   if(DATES.preorder) parts.push("预订 "+DATES.preorder);
-  document.getElementById("updated").innerHTML = "实时数据 · 更新于 " + (parts.length?parts.join(" · "):"<b>加载中…</b>");
+  var _gen=(window.COCKPIT_DATA&&window.COCKPIT_DATA.generated)||"";
+  document.getElementById("updated").innerHTML = "数据摘要 · 更新于 " + (parts.length?parts.join(" · "):"<b>—</b>") + (_gen?("<br><b>"+_gen+"</b>":""));
 }
 
 // ---- 渲染卡片骨架 ----
@@ -440,52 +486,20 @@ function deltaChip(label, val, unit, goodWhen){
 }
 
 // ===== 1. 会员有效性 =====
-async function loadValidity(){
-  // 主源：直接读「会员有效性看板」HTML（与看板内容强制一致）
-  try{
-    const txt=await getText("d/index.html?_="+Date.now());
-    const v=extractValidity(txt);
-    if(!v || v.total==null) throw new Error("empty");
-    DATES.validity=v.date||"";
-    setCard("validity",
-      "数据日期 "+(v.date||""),
-      [
-        {num:fmt(v.total), lab:"当日会员订单数"},
-        {num:fmt(v.monthTotal), lab:"当月累计会员订单"},
-        {num:(v.validRate!=null?v.validRate.toFixed(2):"—"), unit:"%", lab:"有效占比"},
-        {num:(v.invalidRate!=null?v.invalidRate.toFixed(2):"—"), unit:"%", lab:"无效占比"},
-      ],
-      v.delta==null
-        ? [{text:"对比昨日无效增减：—", type:"flat"}]
-        : [deltaChip("无效增减", v.delta, "笔", "down")]
-    );
-    bindValidityXlsx(v.date);
-    updateHeader();
-    return;
-  }catch(e){ /* 回退 latest.json */ }
-  // 回退：latest.json
-  try{
-    const j=await getJSON("d/latest.json?_="+Date.now());
-    const k=j.kpi||{};
-    const invDelta=(k.prev_invalid!=null&&k.orders_invalid!=null)?k.orders_invalid-k.prev_invalid:null;
-    DATES.validity=j.date||k.latest_date||"";
-    var vDate=k.latest_date||j.date||"";
-    setCard("validity",
-      "数据日期 "+vDate,
-      [
-        {num:fmt(k.total_orders), lab:"会员订单总数"},
-        {num:(k.valid_rate!=null?k.valid_rate.toFixed(2):"—"), unit:"%", lab:"有效占比"},
-        {num:(k.invalid_rate!=null?k.invalid_rate.toFixed(2):"—"), unit:"%", lab:"无效占比"},
-      ],
-      invDelta==null
-        ? [{text:"对比昨日无效增减：无数据", type:"flat"}]
-        : [deltaChip("无效增减", invDelta, "笔", "down")]
-    );
-    // 回退分支也更新下载按钮
-    bindValidityXlsx(vDate);
-  }catch(_){
-    setCard("validity","—",[{num:"—",lab:"会员有效性(取数失败)"}],[]);
-  }
+function loadValidity(){
+  var v=(window.COCKPIT_DATA&&window.COCKPIT_DATA.validity)||null;
+  if(!v){ setCard("validity","—",[{num:"—",lab:"会员有效性(无摘要)"}],[]); updateHeader(); return; }
+  DATES.validity=v.date||"";
+  setCard("validity","数据日期 "+(v.date||"—"),
+    [
+      {num:fmt(v.dayTotal), lab:"当日会员订单数"},
+      {num:fmt(v.monthTotal), lab:"当月累计会员订单"},
+      {num:(v.validRate!=null?v.validRate.toFixed(2):"—"), unit:"%", lab:"有效占比"},
+      {num:(v.invalidRate!=null?v.invalidRate.toFixed(2):"—"), unit:"%", lab:"无效占比"},
+    ],
+    [deltaChip("无效增减", v.deltaInvalid, "笔", "down")]
+  );
+  bindValidityXlsx(v.date);
   updateHeader();
 }
 
@@ -508,41 +522,24 @@ function extractReturn(txt){
   if(!m) return null;
   try{ return JSON.parse(m[1]); }catch(_){ return null; }
 }
-async function loadReturn(){
-  try{
-    const txt=await getText("return_order/零售退货单看板.html?_="+Date.now());
-    const R=extractReturn(txt);
-    if(!R || !R.daily) throw new Error("empty");
-    const dates=R.dates||[];
-    const today=beijingYMD();
-    const ym=today.slice(0,6);
-    const agg=function(keys){ var r={return_count:0,sales_count:0}; keys.forEach(function(k){var d=R.daily[k]; if(!d)return; r.return_count+=d.return_count; r.sales_count+=d.sales_count;}); return r; };
-    const monthKeys=dates.filter(function(k){return k.indexOf(ym)===0;});
-    const M=agg(monthKeys);
-    const mRate=pct(M.return_count, M.sales_count);
-    // 环比用「最新数据日 T」与「其前一日 T1」做单日对比（避免月累计 vs 单日的错误差值）
-    const T=R.T||dates[dates.length-1];
-    const T1=R.T1||shiftDays(T,1);
-    const Td=agg(dates.indexOf(T)>=0?[T]:[]);
-    const T1d=agg(dates.indexOf(T1)>=0?[T1]:[]);
-    const tRate=pct(Td.return_count, Td.sales_count);
-    const t1Rate=pct(T1d.return_count, T1d.sales_count);
-    DATES.return=(R.generated||"").slice(0,10);
-    const deltas=[];
-    if(tRate!=null&&t1Rate!=null) deltas.push(deltaChip("退单率", +(tRate-t1Rate).toFixed(2), "pp", "down"));
-    deltas.push(deltaChip("退货单", (Td.return_count||0)-(T1d.return_count||0), "单", "down"));
-    setCard("return",
-      "数据日期 "+(R.generated?R.generated.slice(0,10):"—"),
-      [
-        {num:(mRate!=null?mRate.toFixed(2):"—"), unit:"%", lab:"当月退单率"},
-        {num:fmt(M.return_count), lab:"当月退货单数"},
-        {num:fmt(M.sales_count), lab:"当月销售单数"},
-      ],
-      deltas.length?deltas:[{text:"对比昨日：—",type:"flat"}]
-    );
-  }catch(e){
-    setCard("return","—",[{num:"—",lab:"零售退货(取数失败)"}],[]);
-  }
+function loadReturn(){
+  var v=(window.COCKPIT_DATA&&window.COCKPIT_DATA.return)||null;
+  if(!v){ setCard("return","—",[{num:"—",lab:"零售退货(无摘要)"}],[]); updateHeader(); return; }
+  DATES.return=v.date||"";
+  var mRate=pct(v.monthReturn, v.monthSales);
+  var tRate=pct(v.dayReturn, v.daySales);
+  var t1Rate=(v.prevDaySales? pct(v.prevDayReturn, v.prevDaySales):null);
+  var deltas=[];
+  if(tRate!=null&&t1Rate!=null) deltas.push(deltaChip("退单率", +(tRate-t1Rate).toFixed(2), "pp", "down"));
+  deltas.push(deltaChip("退货单", (v.dayReturn||0)-(v.prevDayReturn||0), "单", "down"));
+  setCard("return","数据日期 "+(v.date||"—"),
+    [
+      {num:(mRate!=null?mRate.toFixed(2):"—"), unit:"%", lab:"当月退单率"},
+      {num:fmt(v.monthReturn), lab:"当月退货单数"},
+      {num:fmt(v.monthSales), lab:"当月销售单数"},
+    ],
+    deltas.length?deltas:[{text:"对比昨日：—",type:"flat"}]
+  );
   updateHeader();
 }
 
@@ -584,37 +581,29 @@ function extractValidity(txt){
   const dtm=txt.match(/统计日期：<b>([\d-]+)/);
   return {total:total, monthTotal:(dMonthTotal!=null?dMonthTotal:null), validRate:validRate, invalidRate:invalidRate, delta:delta, date:dtm?dtm[1]:null};
 }
-async function loadCashier(){
-  try{
-    const txt=await getText("cashier/收银合规看板.html?_="+Date.now());
-    const {D,D1,generated,T}=extractCashier(txt);
-    if(!D) throw new Error("D not found");
-    if(T) CASHIER_T=T;
-    // 更新下载按钮文字（带日期）
-    var dlC=document.getElementById("dl-cashier-csv");
-    if(dlC && T) dlC.textContent="⬇ 合规收银不合规明细("+T+").csv";
-    DATES.cashier=(generated||"").slice(0,10);
-    const comp=D.compliant, nonc=D.noncompliant;
-    const rate=pct(comp, comp+nonc);
-    const deltas=[];
-    if(D1){
-      const c1=D1.compliant, n1=D1.noncompliant;
-      const rate1=pct(c1, c1+n1);
-      if(rate!=null&&rate1!=null) deltas.push(deltaChip("合规率", +(rate-rate1).toFixed(2), "pp", "up"));
-      if(nonc!=null&&n1!=null)     deltas.push(deltaChip("不合规", nonc-n1, "笔", "down"));
-    }
-    setCard("cashier",
-      "数据日期 "+(generated?generated.slice(0,10):"—"),
-      [
-        {num:(rate!=null?rate.toFixed(2):"—"), unit:"%", lab:"合规率"},
-        {num:fmt(nonc), lab:"不合规笔数"},
-        {num:fmt(comp), lab:"有效收款笔数"},
-      ],
-      deltas.length?deltas:[{text:"对比昨日：—",type:"flat"}]
-    );
-  }catch(e){
-    setCard("cashier","—",[{num:"—",lab:"合规收银(取数失败)"}],[]);
+function loadCashier(){
+  var v=(window.COCKPIT_DATA&&window.COCKPIT_DATA.cashier)||null;
+  if(!v){ setCard("cashier","—",[{num:"—",lab:"合规收银(无摘要)"}],[]); updateHeader(); return; }
+  CASHIER_T=v.T||null;
+  var dlC=document.getElementById("dl-cashier-csv");
+  if(dlC && v.T) dlC.textContent="⬇ 合规收银不合规明细("+v.T+").csv";
+  DATES.cashier=v.date||"";
+  var comp=v.comp, nonc=v.nonc;
+  var rate=pct(comp, comp+nonc);
+  var deltas=[];
+  if(v.prevComp!=null && v.prevNonc!=null){
+    var rate1=pct(v.prevComp, v.prevComp+v.prevNonc);
+    if(rate!=null&&rate1!=null) deltas.push(deltaChip("合规率", +(rate-rate1).toFixed(2), "pp", "up"));
+    if(nonc!=null)           deltas.push(deltaChip("不合规", nonc-v.prevNonc, "笔", "down"));
   }
+  setCard("cashier","数据日期 "+(v.date||"—"),
+    [
+      {num:(rate!=null?rate.toFixed(2):"—"), unit:"%", lab:"合规率"},
+      {num:fmt(nonc), lab:"不合规笔数"},
+      {num:fmt(comp), lab:"有效收款笔数"},
+    ],
+    deltas.length?deltas:[{text:"对比昨日：—",type:"flat"}]
+  );
   updateHeader();
 }
 
@@ -639,18 +628,12 @@ document.getElementById("dl-cashier-csv").addEventListener("click", downloadCash
 /* ── 历史全月归档下载（monthly_archive/manifest.json 驱动，列出全部归档月份，最新在上） ── */
 /* 会员有效性 Excel 文件名按「跑数日」生成，可能比数据日期晚 1~2 天（ERP T+1 / 开机补跑）。
    逐个探测候选日期，命中才给 href；全不命中禁用按钮，避免点了 404。*/
-async function bindValidityXlsx(dataDate){
-  const el=document.getElementById("dl-validity");
+function bindValidityXlsx(dataDate){
+  var el=document.getElementById("dl-validity");
   if(!el || !dataDate) return;
-  el.textContent="⬇ 会员有效性分析("+dataDate+").xlsx";
-  const base=new Date(dataDate+"T00:00:00");
-  for(let i=0;i<=4;i++){
-    const d=new Date(base.getTime()+i*86400000);
-    const c=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-    const u="d/"+c+"_会员有效性分析.xlsx";
-    try{ const r=await fetch(u,{method:"HEAD",cache:"no-store"}); if(r.ok){ el.href=u; el.style.opacity=""; el.title=""; return; } }catch(_){}
-  }
-  el.removeAttribute("href"); el.style.opacity=".5"; el.title="当日 Excel 尚未生成";
+  var u=(window.COCKPIT_DATA&&window.COCKPIT_DATA.validity&&window.COCKPIT_DATA.validity.xlsxUrl)||null;
+  if(u){ el.href=u; el.style.opacity=""; el.title=""; el.textContent="⬇ 会员有效性分析("+dataDate+").xlsx"; }
+  else { el.removeAttribute("href"); el.style.opacity=".5"; el.title="当日 Excel 尚未生成"; el.textContent="⬇ 会员有效性分析("+dataDate+").xlsx"; }
 }
 function mkBtn(href, file, label){
   var a=document.createElement("a");
@@ -706,69 +689,49 @@ updateArchiveDownloads();
 // ===== 5. 会员沉淀（2026-10-22 新增卡） =====
 // 口径：截至某日的累计会员数「快照」，不可加总；「未消费会员」为档案里尚未产生消费的人数。
 // 索引 member_deposit/daily_index_YYYYMMDD.json → daily/YYYYMMDD.json
-async function loadDeposit(){
-  try{
-    const idx=await fetchIndexWithFallback("member_deposit");
-    if(!idx) throw new Error("no index");
-    const dates=(idx.dates||[]).slice().sort();
-    if(!dates.length) throw new Error("empty dates");
-    const cur=dates[dates.length-1];
-    const prev=dates.length>1?dates[dates.length-2]:null;
-    const snap=await getJSON(`member_deposit/daily/${cb(cur)}.json?_=${Date.now()}`);
-    let prevSnap=null;
-    if(prev){ try{ prevSnap=await getJSON(`member_deposit/daily/${cb(prev)}.json?_=${Date.now()}`); }catch(_){} }
-    const total=snap.total_distinct||0;
-    const nonc=(snap.branches||{})["未消费会员"]||0;
-    const nb=Object.keys(snap.branches||{}).filter(function(b){return b!=="未消费会员"&&b!=="（未匹配门店）";}).length;
-    const dash=cb(cur).slice(0,4)+"-"+cb(cur).slice(4,6)+"-"+cb(cur).slice(6,8);
-    DATES.deposit=dash;
-    const deltas=[];
-    if(prevSnap){
-      deltas.push(deltaChip("累计会员", total-(prevSnap.total_distinct||0), "人", "up"));
-      deltas.push(deltaChip("未消费会员", nonc-((prevSnap.branches||{})["未消费会员"]||0), "人", "down"));
-    }
-    setCard("deposit",
-      "快照日期 "+dash,
-      [
-        {num:(total/10000).toFixed(2), unit:"万", lab:"累计会员"},
-        {num:fmt(nonc), lab:"未消费会员"},
-        {num:fmt(nb), unit:"家", lab:"分公司"},
-      ],
-      deltas.length?deltas:[{text:"对比上一快照：—",type:"flat"}]
-    );
-  }catch(e){
-    setCard("deposit","—",[{num:"—",lab:"会员沉淀(取数失败)"}],[]);
+function loadDeposit(){
+  var v=(window.COCKPIT_DATA&&window.COCKPIT_DATA.deposit)||null;
+  if(!v){ setCard("deposit","—",[{num:"—",lab:"会员沉淀(无摘要)"}],[]); updateHeader(); return; }
+  DATES.deposit=v.date||"";
+  var deltas=[];
+  if(v.prevTotal!=null){
+    deltas.push(deltaChip("累计会员", (v.total||0)-v.prevTotal, "人", "up"));
+    if(v.prevNonc!=null) deltas.push(deltaChip("未消费会员", (v.nonc||0)-v.prevNonc, "人", "down"));
   }
+  setCard("deposit","快照日期 "+(v.date||"—"),
+    [
+      {num:((v.total||0)/10000).toFixed(2), unit:"万", lab:"累计会员"},
+      {num:fmt(v.nonc), lab:"未消费会员"},
+      {num:fmt(v.branches), unit:"家", lab:"分公司"},
+    ],
+    deltas.length?deltas:[{text:"对比上一快照：—",type:"flat"}]
+  );
   updateHeader();
 }
 
 // ===== 6. 预订单（2026-10-22 新增卡） =====
 // 明细走加密包（0.9MB，首页不解密）；此卡只读 backstage 产出的汇总 KPI preorder/kpi.json（无手机号）。
-async function loadPreorder(){
-  try{
-    const k=await getJSON("preorder/kpi.json?_="+Date.now());
-    const asOf=String(k.as_of||"").replace(/^(\d{4})(\d{2})(\d{2})$/,"$1-$2-$3");
-    DATES.preorder=asOf||null;
-    const net=(k.net_amount||0)/10000;
-    const aged=(k.aged_amount||0)/10000;
-    const conv = k.recv ? (k.verified||0)/k.recv*100 : null;
-    const refd = k.recv ? (k.refund||0)/k.recv*100 : null;
-    const deltas=[];
-    if(conv!=null) deltas.push({text:"全量转效率 "+conv.toFixed(2)+"%",type:"flat"});
-    if(refd!=null) deltas.push({text:"全量退订率 "+refd.toFixed(2)+"%",type:"flat"});
-    deltas.push({text:"加密明细 · 点进入查看",type:"flat"});
-    setCard("preorder",
-      "数据日期 "+(asOf||"—"),
-      [
-        {num:net.toFixed(2), unit:"万", lab:"净未消费"},
-        {num:fmt(k.phones), unit:"号", lab:"未消费号码"},
-        {num:aged.toFixed(2), unit:"万", lab:(k.aged_days||90)+"天未转未退"},
-      ],
-      deltas
-    );
-  }catch(e){
-    setCard("preorder","—",[{num:"—",lab:"预订单(汇总未就绪)"}],[{text:"加密明细 · 点进入查看",type:"flat"}]);
-  }
+function loadPreorder(){
+  var k=(window.COCKPIT_DATA&&window.COCKPIT_DATA.preorder)||null;
+  if(!k){ setCard("preorder","—",[{num:"—",lab:"预订单(无摘要)"}],[{text:"加密明细 · 点进入查看",type:"flat"}]); updateHeader(); return; }
+  var asOf=k.as_of||"—";
+  DATES.preorder=asOf||null;
+  var net=(k.net_amount||0)/10000;
+  var aged=(k.aged_amount||0)/10000;
+  var conv = k.recv ? (k.verified||0)/k.recv*100 : null;
+  var refd = k.recv ? (k.refund||0)/k.recv*100 : null;
+  var deltas=[];
+  if(conv!=null) deltas.push({text:"全量转效率 "+conv.toFixed(2)+"%",type:"flat"});
+  if(refd!=null) deltas.push({text:"全量退订率 "+refd.toFixed(2)+"%",type:"flat"});
+  deltas.push({text:"加密明细 · 点进入查看",type:"flat"});
+  setCard("preorder","数据日期 "+(asOf||"—"),
+    [
+      {num:net.toFixed(2), unit:"万", lab:"净未消费"},
+      {num:fmt(k.phones), unit:"号", lab:"未消费号码"},
+      {num:aged.toFixed(2), unit:"万", lab:(k.aged_days||90)+"天未转未退"},
+    ],
+    deltas
+  );
   updateHeader();
 }
 
