@@ -582,7 +582,7 @@ function extractValidity(txt){
   const dm=txt.match(/无效会员订单<\/div><div class="val">[\d,]+<span class="unit">单<\/span><\/div><div class="sub2">对比昨日新增 ([+\-]?\d+) 单/);
   const delta=(dDelta!=null)?dDelta:(dm?parseInt(dm[1],10):null);
   const dtm=txt.match(/统计日期：<b>([\d-]+)/);
-  return {total, validRate, invalidRate, delta, date:dtm?dtm[1]:null};
+  return {total:total, monthTotal:(dMonthTotal!=null?dMonthTotal:null), validRate:validRate, invalidRate:invalidRate, delta:delta, date:dtm?dtm[1]:null};
 }
 async function loadCashier(){
   try{
