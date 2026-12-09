@@ -450,7 +450,8 @@ async function loadValidity(){
     setCard("validity",
       "数据日期 "+(v.date||""),
       [
-        {num:fmt(v.total), lab:"会员订单总数"},
+        {num:fmt(v.total), lab:"当日会员订单数"},
+        {num:fmt(v.monthTotal), lab:"当月累计会员订单"},
         {num:(v.validRate!=null?v.validRate.toFixed(2):"—"), unit:"%", lab:"有效占比"},
         {num:(v.invalidRate!=null?v.invalidRate.toFixed(2):"—"), unit:"%", lab:"无效占比"},
       ],
@@ -560,13 +561,14 @@ function extractCashier(txt){
 function extractValidity(txt){
   // 🔴 2026-12-09：有效性看板静态 HTML 里的 KPI 是「当月累计」，跨月归零（12-01 起从 3 万掉到几百）
   //    会让人以为数据全没了。驾驶舱改读页面内联 VAL_PERIODS 的「当日」值，与看板首屏保持一致。
-  let dTotal=null,dValid=null,dInvalid=null,dDelta=null;
+  let dTotal=null,dValid=null,dInvalid=null,dDelta=null,dMonthTotal=null;
   const vi=txt.indexOf("var VAL_PERIODS=");
   if(vi>=0){ const st=txt.indexOf("{",vi);
     if(st>=0){ let d=0,end=-1;
       for(let i=st;i<txt.length;i++){ const ch=txt[i];
         if(ch==="{")d++; else if(ch==="}"){ d--; if(d===0){ end=i+1; break; } } }
-      if(end>0){ try{ const VP=JSON.parse(txt.slice(st,end)); if(VP&&VP.day){ dTotal=VP.day.total; dValid=VP.day.valid; dInvalid=VP.day.invalid; dDelta=VP.day.delta; } }catch(e){} } } }
+      if(end>0){ try{ const VP=JSON.parse(txt.slice(st,end)); if(VP&&VP.day){ dTotal=VP.day.total; dValid=VP.day.valid; dInvalid=VP.day.invalid; dDelta=VP.day.delta; }
+        if(VP&&VP.month){ dMonthTotal=VP.month.total; } }catch(e){} } } }
   // 会员订单数：val 形如 "22,440<span class="unit">单</span>"
   const totalM=txt.match(/会员订单数<\/div><div class="val">([\d,]+)<span class="unit">单<\/span>/);
   const total=(dTotal!=null)?dTotal:(totalM?parseInt(totalM[1].replace(/,/g,''),10):null);
