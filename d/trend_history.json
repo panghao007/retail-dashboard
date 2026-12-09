@@ -4742,8 +4742,8 @@
       "branches": {
         "北京飞航": {
           "invalid": 77,
-          "valid": 1161,
-          "total": 1238
+          "valid": 1164,
+          "total": 1241
         },
         "上海爱飞": {
           "invalid": 63,
@@ -4757,8 +4757,8 @@
         },
         "北京中恒": {
           "invalid": 21,
-          "valid": 1588,
-          "total": 1609
+          "valid": 1595,
+          "total": 1616
         },
         "四川新跃": {
           "invalid": 1,
