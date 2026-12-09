@@ -368,7 +368,7 @@ body{
   </section>
 </div>
 
-<script>var COCKPIT_DATA = {"generated":"2026-12-09 11:18","validity":{"date":"2026-12-08","dayTotal":733,"dayValid":710,"dayInvalid":23,"monthTotal":7374,"validRate":97.45,"invalidRate":2.55,"deltaInvalid":23,"xlsxUrl":"d/2026-12-08_会员有效性分析.xlsx"},"cashier":{"date":"2026-12-08","T":"20261208","comp":2965,"nonc":10,"prevComp":3047,"prevNonc":6,"total":3385},"return":{"date":"2026-12-08","T":"20261208","monthReturn":508,"monthSales":19374,"dayReturn":51,"daySales":1827,"prevDayReturn":73,"prevDaySales":2038},"deposit":{"date":"2026-12-08","total":394171,"nonc":15846,"branches":6,"prevTotal":393454,"prevNonc":15845},"preorder":{"as_of":"2026-12-08","orders_total":40208,"recv":71702927.37,"verified":30994801.98,"refund":39360289.62,"net_amount":1347835.77,"phones":1002,"aged_days":90,"aged_amount":138998.71,"stores":72,"sellers":194,"generated":"2026-12-09T02:58:21.698Z"}};</script>
+<script>var COCKPIT_DATA = {"generated":"2026-12-09 11:22","validity":{"date":"2026-12-08","dayTotal":733,"dayValid":710,"dayInvalid":23,"monthTotal":7374,"validRate":97.45,"invalidRate":2.55,"deltaInvalid":23,"xlsxUrl":"d/2026-12-08_会员有效性分析.xlsx"},"cashier":{"date":"2026-12-08","T":"20261208","comp":2965,"nonc":10,"prevComp":3047,"prevNonc":6,"total":3385},"return":{"date":"2026-12-08","T":"20261208","monthReturn":508,"monthSales":19374,"dayReturn":51,"daySales":1827,"prevDayReturn":73,"prevDaySales":2038},"deposit":{"date":"2026-12-08","total":394171,"nonc":15846,"branches":6,"prevTotal":393454,"prevNonc":15845},"preorder":{"as_of":"2026-12-08","orders_total":40208,"recv":71702927.37,"verified":30994801.98,"refund":39360289.62,"net_amount":1347835.77,"phones":1002,"aged_days":90,"aged_amount":138998.71,"stores":72,"sellers":194,"generated":"2026-12-09T02:58:21.698Z"}};</script>
 <script>
 "use strict";
 // ── 防陈旧页面：URL 无查询参数时自动跳转到带时间戳版本 ──
@@ -433,7 +433,7 @@ function updateHeader(){
   if(DATES.deposit)  parts.push("沉淀 "+DATES.deposit);
   if(DATES.preorder) parts.push("预订 "+DATES.preorder);
   var _gen=(window.COCKPIT_DATA&&window.COCKPIT_DATA.generated)||"";
-  document.getElementById("updated").innerHTML = "数据摘要 · 更新于 " + (parts.length?parts.join(" · "):"<b>—</b>") + (_gen?("<br><b>"+_gen+"</b>":""));
+  document.getElementById("updated").innerHTML = "数据摘要 · 更新于 " + (parts.length?parts.join(" · "):"<b>—</b>") + (_gen?("<br><b>"+_gen+"</b>"):"");
 }
 
 // ---- 渲染卡片骨架 ----
