@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-09",
   "html": "d/index.html",
   "kpi": {
-    "total_orders": 7692,
-    "valid_members": 7678,
+    "total_orders": 7684,
+    "valid_members": 7670,
     "invalid_members": 14,
     "valid_rate": 97.38,
     "invalid_rate": 2.62,
-    "orders_valid": 7953,
+    "orders_valid": 7944,
     "orders_invalid": 214,
-    "prev_invalid": 214,
+    "prev_invalid": 188,
     "prev_valid": null,
-    "latest_date": "2026-12-10"
+    "latest_date": "2026-12-09"
   }
 }
