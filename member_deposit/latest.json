@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "html": "member_deposit/会员沉淀看板.html",
   "kpi": {
-    "total_distinct": 402877,
+    "total_distinct": 403797,
     "branch_count": 6,
-    "prev_new": 1011
+    "prev_new": 920
   }
 }
